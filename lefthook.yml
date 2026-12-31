@@ -1,0 +1,13 @@
+lefthook: mise exec -- lefthook
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: format
+      run: mise exec -- dotnet format whitespace Atros.csproj --verify-no-changes
+    - name: lint-style
+      run: mise exec -- dotnet format style Atros.csproj --verify-no-changes
+    - name: lint-analyzers
+      run: mise exec -- dotnet format analyzers Atros.csproj --verify-no-changes
+    - name: build
+      run: mise exec -- mur check Atros.csproj

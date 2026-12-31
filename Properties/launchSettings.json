@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Atros (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "Atros (Unpackaged, Devtools)": {
+      "commandName": "Project",
+      "commandLineArgs": "--devtools app"
+    }
+  }
+}

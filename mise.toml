@@ -1,0 +1,15 @@
+[tools]
+dotnet = "10.0.405"
+mur = { version = "0.1.0-preview.19", asset_pattern = "reactor-skill-kit-*.zip", bin_path = "reactor/bin/x64" }
+dotagents = "0.1.3"
+lefthook = "2.3.3"
+node = "26.15.1"
+winapp = "0.9.0"
+
+[env]
+WINAPP_CLI_TELEMETRY_OPTOUT = "1"
+
+[tool_alias]
+mur = "github:microsoft/microsoft-ui-reactor"
+dotagents = "github:soorya-u/dotagents"
+winapp = "npm:@microsoft/winappcli"
