@@ -16,6 +16,8 @@
     <EnableMsixTooling>false</EnableMsixTooling>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- The source-generated COM and P/Invoke marshalling needs it; it survives trimming. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Smaller footprint: we format only with the invariant culture, and allocate too little to need background GC. -->
     <InvariantGlobalization>true</InvariantGlobalization>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
