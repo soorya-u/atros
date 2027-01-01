@@ -26,6 +26,12 @@ internal sealed class Bar : Component
             return services.Dispose;
         }, Array.Empty<object>());
 
+        UseEffect(() =>
+        {
+            var search = new SpotlightWindow();
+            return search.Dispose;
+        }, Array.Empty<object>());
+
         var background = UseMemo(() => BarBackground.For(tint, wallpaper), tint!, wallpaper!);
 
         return Grid(

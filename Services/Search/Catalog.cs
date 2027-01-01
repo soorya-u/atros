@@ -1,0 +1,107 @@
+namespace Atros.Services.Search;
+
+/// <summary>Settings pages and Control Panel tools, with the words people search for them by.</summary>
+internal static class Catalog
+{
+    private const string SettingsApp = "shell:AppsFolder\\windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel";
+
+    internal sealed record Entry(Result Result, string Keywords);
+
+    private static Entry Page(string title, string page, string keywords = "") =>
+        new(new Result(ResultKind.Setting, title, "Settings", "ms-settings:" + page, IconSource: SettingsApp), keywords);
+
+    private static Entry Tool(string title, string file, string? arguments = null, string keywords = "") =>
+        new(new Result(ResultKind.ControlPanel, title, "Control Panel", file, arguments,
+            System.IO.Path.Combine(Environment.SystemDirectory, file)), keywords);
+
+    public static readonly Entry[] Entries =
+    [
+        Page("Display", "display", "screen monitor resolution scale brightness hdr refresh rate"),
+        Page("Night light", "nightlight", "blue light warm"),
+        Page("Sound", "sound", "audio volume speaker microphone output input"),
+        Page("Volume mixer", "apps-volume", "audio app volume"),
+        Page("Notifications", "notifications", "alerts do not disturb"),
+        Page("Focus", "quiethours", "do not disturb"),
+        Page("Power & battery", "powersleep", "sleep screen timeout energy saver battery"),
+        Page("Storage", "storagesense", "disk space cleanup drive"),
+        Page("Multitasking", "multitasking", "snap windows virtual desktops alt tab"),
+        Page("Activation", "activation", "product key license"),
+        Page("Troubleshoot", "troubleshoot", "fix problems"),
+        Page("Recovery", "recovery", "reset this pc advanced startup"),
+        Page("Projecting to this PC", "project", "cast wireless display"),
+        Page("Remote Desktop", "remotedesktop", "rdp"),
+        Page("Clipboard", "clipboard", "history paste"),
+        Page("About", "about", "system info specs device name version ram processor"),
+        Page("Bluetooth & devices", "bluetooth", "pair headphones wireless"),
+        Page("Printers & scanners", "printers", "print scan"),
+        Page("Mouse", "mousetouchpad", "pointer speed scroll"),
+        Page("Touchpad", "devices-touchpad", "gestures trackpad"),
+        Page("Typing", "typing", "keyboard autocorrect suggestions"),
+        Page("Camera", "camera", "webcam"),
+        Page("USB", "usb"),
+        Page("AutoPlay", "autoplay", "removable media"),
+        Page("Network & internet", "network-status", "ip connection"),
+        Page("Wi-Fi", "network-wifi", "wifi wireless internet"),
+        Page("Ethernet", "network-ethernet", "lan wired"),
+        Page("VPN", "network-vpn"),
+        Page("Mobile hotspot", "network-mobilehotspot", "tethering share internet"),
+        Page("Airplane mode", "network-airplanemode", "flight"),
+        Page("Proxy", "network-proxy"),
+        Page("Background", "personalization-background", "wallpaper desktop picture"),
+        Page("Colors", "colors", "dark mode light mode accent theme transparency"),
+        Page("Themes", "themes", "appearance cursor"),
+        Page("Lock screen", "lockscreen"),
+        Page("Start", "personalization-start", "start menu pinned"),
+        Page("Taskbar", "taskbar", "tray icons"),
+        Page("Fonts", "fonts", "typeface"),
+        Page("Installed apps", "appsfeatures", "uninstall remove programs"),
+        Page("Default apps", "defaultapps", "file association default browser"),
+        Page("Startup apps", "startupapps", "boot autostart sign in"),
+        Page("Optional features", "optionalfeatures"),
+        Page("Your info", "yourinfo", "account profile picture"),
+        Page("Sign-in options", "signinoptions", "password pin fingerprint face hello"),
+        Page("Accounts", "emailandaccounts", "email microsoft account"),
+        Page("Other users", "otherusers", "family add user"),
+        Page("Date & time", "dateandtime", "clock timezone"),
+        Page("Language & region", "regionlanguage", "keyboard layout input locale"),
+        Page("Game Mode", "gaming-gamemode"),
+        Page("Accessibility", "easeofaccess", "ease of access"),
+        Page("Text size", "easeofaccess-display", "bigger font"),
+        Page("Magnifier", "easeofaccess-magnifier", "zoom"),
+        Page("Captions", "easeofaccess-closedcaptioning", "subtitles"),
+        Page("Privacy & security", "privacy", "permissions"),
+        Page("Windows Security", "windowsdefender", "antivirus defender firewall virus"),
+        Page("Location", "privacy-location", "gps"),
+        Page("Windows Update", "windowsupdate", "updates upgrade"),
+        Page("For developers", "developers", "developer mode terminal"),
+
+        Tool("Control Panel", "control.exe"),
+        Tool("Programs and Features", "appwiz.cpl", keywords: "uninstall"),
+        Tool("Power Options", "powercfg.cpl", keywords: "power plan battery performance"),
+        Tool("Network Connections", "ncpa.cpl", keywords: "adapter ip dns"),
+        Tool("Sound devices", "mmsys.cpl", keywords: "playback recording audio"),
+        Tool("System Properties", "sysdm.cpl", keywords: "computer name remote"),
+        Tool("Environment Variables", "rundll32.exe", "sysdm.cpl,EditEnvironmentVariables", "path env"),
+        Tool("Mouse Properties", "main.cpl", keywords: "pointer double click"),
+        Tool("Internet Options", "inetcpl.cpl"),
+        Tool("Windows Defender Firewall", "firewall.cpl"),
+        Tool("Date and Time", "timedate.cpl"),
+        Tool("Region", "intl.cpl", keywords: "format locale"),
+        Tool("Device Manager", "devmgmt.msc", keywords: "drivers hardware"),
+        Tool("Disk Management", "diskmgmt.msc", keywords: "partition format drive"),
+        Tool("Services", "services.msc"),
+        Tool("Event Viewer", "eventvwr.msc", keywords: "logs"),
+        Tool("Task Scheduler", "taskschd.msc", keywords: "scheduled"),
+        Tool("Computer Management", "compmgmt.msc"),
+        Tool("Registry Editor", "regedt32.exe", keywords: "regedit"),
+        Tool("System Configuration", "msconfig.exe", keywords: "msconfig boot safe mode"),
+        Tool("System Information", "msinfo32.exe"),
+        Tool("Resource Monitor", "resmon.exe"),
+        Tool("Disk Cleanup", "cleanmgr.exe"),
+        Tool("Windows Features", "optionalfeatures.exe", keywords: "turn on wsl hyper-v sandbox"),
+        Tool("User Accounts", "netplwiz.exe", keywords: "netplwiz"),
+        Tool("Credential Manager", "control.exe", "/name Microsoft.CredentialManager", "saved passwords"),
+        Tool("File Explorer Options", "control.exe", "folders", "hidden files extensions folder options"),
+        Tool("Indexing Options", "control.exe", "/name Microsoft.IndexingOptions", "search index"),
+    ];
+}

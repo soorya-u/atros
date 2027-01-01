@@ -7,7 +7,8 @@ using Microsoft.UI.Xaml.Media;
 namespace Atros.Backdrop;
 
 /// <summary>Desktop acrylic with our own tint, which stays frosted when the window is unfocused.</summary>
-internal sealed class TintedAcrylic : SystemBackdrop
+// Partial so CsWinRT can generate the WinRT glue that survives trimming.
+internal sealed partial class TintedAcrylic : SystemBackdrop
 {
     private DesktopAcrylicController? _controller;
 

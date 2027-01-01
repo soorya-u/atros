@@ -7,6 +7,8 @@ namespace Atros.UI;
 
 internal static class Text
 {
+    public const string Font = "Geist";
+
     public static Element Label(string text) =>
-        TextBlock(text).FontFamily("Geist").FontSize(13).VAlign(VerticalAlignment.Center);
+        TextBlock(text).FontFamily(Font).FontSize(13).VAlign(VerticalAlignment.Center);
 }
