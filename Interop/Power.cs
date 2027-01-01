@@ -10,10 +10,15 @@ internal static class Power
 
     // Windows 11's energy saver, which the older battery-saver flag does not reliably reflect.
     private static readonly Guid EnergySaverStatus = new("550E8400-E29B-41D4-A716-446655440000");
+    private static readonly Guid BatteryPercent = new("A7AD8041-B45A-4CAE-87A3-EECBB468A9E1");
     private static bool s_energySaver;
 
-    /// <summary>Asks for energy saver changes to be posted to the window; the current state arrives at once.</summary>
-    public static void Watch(nint hwnd) => RegisterPowerSettingNotification(hwnd, in EnergySaverStatus, 0);
+    /// <summary>Asks for energy saver and charge changes to be posted to the window; the current values arrive at once.</summary>
+    public static void Watch(nint hwnd)
+    {
+        RegisterPowerSettingNotification(hwnd, in EnergySaverStatus, 0);
+        RegisterPowerSettingNotification(hwnd, in BatteryPercent, 0);
+    }
 
     /// <summary>Takes in the parameters of a WM_POWERBROADCAST message.</summary>
     public static void OnBroadcast(nint wParam, nint lParam)

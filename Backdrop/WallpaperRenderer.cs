@@ -1,3 +1,4 @@
+using Atros.Constants;
 using Atros.Interop;
 using Windows.Graphics.Imaging;
 
@@ -6,19 +7,15 @@ namespace Atros.Backdrop;
 /// <summary>Draws the piece of wallpaper behind the bar, blurred, tinted and grained like TopBar.</summary>
 internal static class WallpaperRenderer
 {
-    private const double BlurSigma = 20;
-    private const double TintOpacity = 0.16;
-    private const double Saturation = 1.75;
-    private const int Grain = 2;
-
     /// <summary>Returns BGRA pixels of the bar's size.</summary>
     public static async Task<byte[]> RenderAsync(DesktopState desktop)
     {
-        var margin = 3 * BoxBlur.Radius(BlurSigma);
+        var (sigma, grainRange) = (Acrylics.Wallpaper.BlurSigma, Acrylics.Wallpaper.Grain);
+        var margin = 3 * BoxBlur.Radius(sigma);
         int width = desktop.Width + 2 * margin, height = desktop.Height + 2 * margin;
 
         var pixels = await LoadAsync(desktop, desktop.X - margin, desktop.Y - margin, width, height);
-        BoxBlur.Gaussian(pixels, width, height, BlurSigma);
+        BoxBlur.Gaussian(pixels, width, height, sigma);
 
         var result = new byte[desktop.Width * desktop.Height * 4];
         var noise = new Random(1);
@@ -28,12 +25,12 @@ internal static class WallpaperRenderer
             {
                 var from = ((y + margin) * width + x + margin) * 4;
                 var to = (y * desktop.Width + x) * 4;
-                var grain = noise.Next(-Grain, Grain + 1);
+                var grain = noise.Next(-grainRange, grainRange + 1);
                 var luma = 0.0722 * pixels[from] + 0.7152 * pixels[from + 1] + 0.2126 * pixels[from + 2];
                 for (var c = 0; c < 3; c++)
                 {
                     // Raise saturation, then darken with a black tint.
-                    var value = (luma + Saturation * (pixels[from + c] - luma)) * (1 - TintOpacity) + grain;
+                    var value = (luma + Acrylics.Wallpaper.Saturation * (pixels[from + c] - luma)) * (1 - Acrylics.Wallpaper.TintOpacity) + grain;
                     result[to + c] = (byte)Math.Clamp(value + 0.5, 0, 255);
                 }
 
