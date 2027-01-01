@@ -1,4 +1,4 @@
-using Microsoft.UI;
+using Atros.Constants;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml;
@@ -9,21 +9,17 @@ namespace Atros.Backdrop;
 /// <summary>Desktop acrylic with our own tint, which stays frosted when the window is unfocused.</summary>
 internal sealed class TintedAcrylic : SystemBackdrop
 {
-    private const float TintOpacity = 0.0f;
-    private const float LuminosityOpacity = 0.0f;
-
     private DesktopAcrylicController? _controller;
 
     protected override void OnTargetConnected(ICompositionSupportsSystemBackdrop target, XamlRoot xamlRoot)
     {
         base.OnTargetConnected(target, xamlRoot);
-        var tint = ColorHelper.FromArgb(255, 0x1F, 0x1F, 0x1F);
         _controller = new DesktopAcrylicController
         {
-            TintColor = tint,
-            FallbackColor = tint,
-            TintOpacity = TintOpacity,
-            LuminosityOpacity = LuminosityOpacity,
+            TintColor = Acrylics.Backdrop.Tint,
+            FallbackColor = Acrylics.Backdrop.Tint,
+            TintOpacity = Acrylics.Backdrop.TintOpacity,
+            LuminosityOpacity = Acrylics.Backdrop.LuminosityOpacity,
         };
         _controller.SetSystemBackdropConfiguration(new SystemBackdropConfiguration
         {

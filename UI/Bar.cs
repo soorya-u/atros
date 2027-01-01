@@ -31,10 +31,23 @@ internal sealed class Bar : Component
         return Grid(
                 columns: [GridSize.Star(), GridSize.Auto, GridSize.Star()],
                 rows: [GridSize.Star()],
-                Icon.View("msi-dragon-red.svg", "MSI logo").Grid(row: 0, column: 0),
-                Text.Label(status.Clock).Grid(row: 0, column: 1),
-                BatteryIndicator.View(status.Battery, BarBackground.IsLight(tint))?.Grid(row: 0, column: 2))
-            .Padding(left: 12, top: 0, right: 12, bottom: 0)
+                TrayButton.View(Icon.View("msi-dragon-red.svg", "MSI logo"))
+                    .Set(button => button.Flyout ??= ContextMenu.Create(StartMenu.Entries))
+                    .HAlign(HorizontalAlignment.Left)
+                    .AutomationName("Start menu")
+                    .Grid(row: 0, column: 0),
+                Dialog.View(
+                        TrayButton.View(Text.Label(status.Clock)),
+                        Calendar.View(DateTime.Today))
+                    .Grid(row: 0, column: 1),
+                status.Battery is { } battery
+                    ? Dialog.View(
+                            TrayButton.View(BatteryIndicator.View(battery, BarBackground.IsLight(tint)))
+                                .HAlign(HorizontalAlignment.Right)
+                                .AutomationName("Power and battery"),
+                            PowerPanel.View(battery.Saver))
+                        .Grid(row: 0, column: 2)
+                    : null)
             .Set(grid => grid.Background = background)
             .RequestedTheme(BarBackground.IsLight(tint) ? ElementTheme.Light : ElementTheme.Dark)
             .WithContextFlyout(MenuItems(MenuItem("Exit atros", () => window!.Close())));
